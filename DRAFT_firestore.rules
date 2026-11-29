@@ -1,0 +1,330 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'lucas.fosiaudio@gmail.com' ||
+        exists(/databases/$(database)/documents/administrators/$(request.auth.uid))
+      );
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidAdministrator(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role in ['owner', 'admin'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPlatformSettings(data) {
+      return data.keys().hasAll([
+          'platformName', 'operatorDisclosure', 'selectedTemplate', 'useCustomBranding',
+          'customLogoDataUrl', 'primaryColor', 'secondaryColor', 'accentColor',
+          'fontFamily', 'telegramPrimaryEnabled', 'telegramSecondaryEnabled',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'platformName', 'operatorDisclosure', 'selectedTemplate', 'useCustomBranding',
+          'customLogoDataUrl', 'primaryColor', 'secondaryColor', 'accentColor',
+          'fontFamily', 'telegramPrimaryEnabled', 'telegramSecondaryEnabled',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        data.platformName is string && data.platformName.size() >= 1 && data.platformName.size() <= 80 &&
+        data.operatorDisclosure is string && data.operatorDisclosure.size() >= 1 && data.operatorDisclosure.size() <= 320 &&
+        data.selectedTemplate in ['zoom', 'teams', 'meet', 'voov'] &&
+        data.useCustomBranding is bool &&
+        data.customLogoDataUrl is string && data.customLogoDataUrl.size() <= 350000 &&
+        data.primaryColor is string && data.primaryColor.size() <= 20 && data.primaryColor.matches('^#[0-9a-fA-F]{6}$') &&
+        data.secondaryColor is string && data.secondaryColor.size() <= 20 && data.secondaryColor.matches('^#[0-9a-fA-F]{6}$') &&
+        data.accentColor is string && data.accentColor.size() <= 20 && data.accentColor.matches('^#[0-9a-fA-F]{6}$') &&
+        data.fontFamily in ['Plus Jakarta Sans', 'Manrope', 'Outfit', 'DM Sans', 'Public Sans'] &&
+        data.telegramPrimaryEnabled is bool &&
+        data.telegramSecondaryEnabled is bool &&
+        data.updatedAt is timestamp &&
+        data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128;
+    }
+
+    function isValidMeeting(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'description', 'organizerName', 'organizerEmail', 'inviteeEmail',
+          'meetingDate', 'startTime', 'durationMinutes', 'timezone', 'hasPassword', 'passwordHash',
+          'accessStatus', 'status', 'templateId', 'useGlobalTemplate', 'maxParticipants',
+          'cameraAvailable', 'micAvailable', 'chatAvailable', 'raiseHandAvailable',
+          'registrationRequired', 'displayParticipantNames', 'displayParticipantCount',
+          'displayJoinNotifications', 'displayLeaveNotifications', 'displayActivityFeed',
+          'expiresAt', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'description', 'organizerName', 'organizerEmail', 'inviteeEmail',
+          'meetingDate', 'startTime', 'durationMinutes', 'timezone', 'hasPassword', 'passwordHash',
+          'accessStatus', 'status', 'templateId', 'useGlobalTemplate', 'maxParticipants',
+          'cameraAvailable', 'micAvailable', 'chatAvailable', 'raiseHandAvailable',
+          'registrationRequired', 'displayParticipantNames', 'displayParticipantCount',
+          'displayJoinNotifications', 'displayLeaveNotifications', 'displayActivityFeed',
+          'expiresAt', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) && data.id.size() >= 8 && data.id.size() <= 64 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.description is string && data.description.size() <= 2000 &&
+        data.organizerName is string && data.organizerName.size() >= 1 && data.organizerName.size() <= 120 &&
+        data.organizerEmail is string && data.organizerEmail.size() >= 3 && data.organizerEmail.size() <= 254 &&
+        data.inviteeEmail is string && data.inviteeEmail.size() >= 3 && data.inviteeEmail.size() <= 254 &&
+        data.meetingDate is string && data.meetingDate.size() >= 4 && data.meetingDate.size() <= 20 &&
+        data.startTime is string && data.startTime.size() >= 3 && data.startTime.size() <= 20 &&
+        data.durationMinutes is int && data.durationMinutes >= 5 && data.durationMinutes <= 480 &&
+        data.timezone is string && data.timezone.size() >= 2 && data.timezone.size() <= 80 &&
+        data.hasPassword is bool &&
+        data.passwordHash is string && data.passwordHash.size() <= 128 &&
+        data.accessStatus in ['open', 'restricted', 'locked'] &&
+        data.status in ['active', 'inactive', 'expired'] &&
+        data.templateId in ['zoom', 'teams', 'meet', 'voov'] &&
+        data.useGlobalTemplate is bool &&
+        data.maxParticipants is int && data.maxParticipants >= 2 && data.maxParticipants <= 5 &&
+        data.cameraAvailable is bool &&
+        data.micAvailable is bool &&
+        data.chatAvailable is bool &&
+        data.raiseHandAvailable is bool &&
+        data.registrationRequired is bool &&
+        data.displayParticipantNames is bool &&
+        data.displayParticipantCount is bool &&
+        data.displayJoinNotifications is bool &&
+        data.displayLeaveNotifications is bool &&
+        data.displayActivityFeed is bool &&
+        data.expiresAt is string && data.expiresAt.size() <= 40 &&
+        isValidId(data.createdBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRegistration(data) {
+      return data.keys().hasAll([
+          'id', 'meetingId', 'sessionId', 'fullName', 'email',
+          'company', 'consentAccepted', 'disclosureVersion', 'submittedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'meetingId', 'sessionId', 'fullName', 'email',
+          'company', 'consentAccepted', 'disclosureVersion', 'submittedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.meetingId) && data.meetingId.size() <= 64 &&
+        isValidId(data.sessionId) &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.company is string && data.company.size() >= 1 && data.company.size() <= 160 &&
+        data.consentAccepted is bool && data.consentAccepted == true &&
+        data.disclosureVersion is string && data.disclosureVersion.size() >= 1 && data.disclosureVersion.size() <= 40 &&
+        data.submittedAt is timestamp;
+    }
+
+    function isValidMeetingSession(data) {
+      return data.keys().hasAll([
+          'id', 'meetingId', 'sessionId', 'participantName', 'status', 'registered', 'joinedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'meetingId', 'sessionId', 'participantName', 'status', 'registered', 'joinedAt', 'leftAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.meetingId) && data.meetingId.size() <= 64 &&
+        isValidId(data.sessionId) &&
+        data.participantName is string && data.participantName.size() >= 1 && data.participantName.size() <= 120 &&
+        data.status in ['lobby', 'connected', 'left'] &&
+        data.registered is bool &&
+        data.joinedAt is timestamp &&
+        (!data.keys().hasAny(['leftAt']) || data.leftAt is timestamp);
+    }
+
+    function isValidMeetingEvent(data) {
+      return data.keys().hasAll([
+          'id', 'meetingId', 'eventType', 'sessionId', 'participantName',
+          'detail', 'notificationStatus', 'timestamp'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'meetingId', 'eventType', 'sessionId', 'participantName',
+          'detail', 'notificationStatus', 'timestamp'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.meetingId) && data.meetingId.size() <= 64 &&
+        data.eventType in [
+          'invitation_opened', 'join_clicked', 'registration_submitted',
+          'participant_joined', 'participant_left', 'hand_raised', 'hand_lowered', 'chat_sent'
+        ] &&
+        data.sessionId is string && data.sessionId.size() <= 128 &&
+        data.participantName is string && data.participantName.size() <= 120 &&
+        data.detail is string && data.detail.size() <= 300 &&
+        data.notificationStatus in ['pending', 'sent', 'partial', 'failed', 'skipped', 'not_applicable'] &&
+        data.timestamp is timestamp;
+    }
+
+    function isValidNotificationLog(data) {
+      return data.keys().hasAll([
+          'id', 'meetingId', 'eventId', 'eventType', 'groupTarget',
+          'deliveryStatus', 'attempts', 'errorMessage', 'timestamp'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'meetingId', 'eventId', 'eventType', 'groupTarget',
+          'deliveryStatus', 'attempts', 'errorMessage', 'timestamp'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.meetingId) && data.meetingId.size() <= 64 &&
+        data.eventId is string && data.eventId.size() >= 1 && data.eventId.size() <= 128 &&
+        data.eventType in ['invitation_opened', 'join_clicked', 'registration_submitted', 'test_dispatch'] &&
+        data.groupTarget in ['primary', 'secondary'] &&
+        data.deliveryStatus in ['sent', 'failed', 'skipped_unconfigured', 'deduplicated'] &&
+        data.attempts is int && data.attempts >= 0 && data.attempts <= 10 &&
+        data.errorMessage is string && data.errorMessage.size() <= 300 &&
+        data.timestamp is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /administrators/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) &&
+        isAdmin() &&
+        isValidAdministrator(incoming()) &&
+        incoming().uid == adminId &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(adminId) &&
+        isAdmin() &&
+        isValidAdministrator(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'role']);
+      allow delete: if isValidId(adminId) && isAdmin() && adminId != request.auth.uid;
+    }
+
+    match /platform_settings/{settingId} {
+      allow get: if isValidId(settingId) && (settingId == 'global' || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId) &&
+        isAdmin() &&
+        isValidPlatformSettings(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) &&
+        isAdmin() &&
+        isValidPlatformSettings(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /meetings/{meetingId} {
+      allow get: if isValidId(meetingId);
+      allow list: if isAdmin();
+      allow create: if isValidId(meetingId) &&
+        isAdmin() &&
+        isValidMeeting(incoming()) &&
+        incoming().id == meetingId &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(meetingId) &&
+        isAdmin() &&
+        isValidMeeting(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(meetingId) && isAdmin();
+    }
+
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(registrationId) &&
+        isValidRegistration(incoming()) &&
+        incoming().id == registrationId &&
+        incoming().submittedAt == request.time &&
+        exists(/databases/$(database)/documents/meetings/$(incoming().meetingId)) &&
+        get(/databases/$(database)/documents/meetings/$(incoming().meetingId)).data.status == 'active' &&
+        incoming().email == get(/databases/$(database)/documents/meetings/$(incoming().meetingId)).data.inviteeEmail;
+      allow update, delete: if isValidId(registrationId) && isAdmin();
+    }
+
+    match /meeting_sessions/{sessionId} {
+      allow get: if isValidId(sessionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(sessionId) &&
+        isValidMeetingSession(incoming()) &&
+        incoming().id == sessionId &&
+        incoming().joinedAt == request.time &&
+        exists(/databases/$(database)/documents/meetings/$(incoming().meetingId));
+      allow update: if isValidId(sessionId) &&
+        isValidMeetingSession(incoming()) && (
+          isAdmin() || (
+            incoming().id == existing().id &&
+            incoming().meetingId == existing().meetingId &&
+            incoming().sessionId == existing().sessionId &&
+            incoming().joinedAt == existing().joinedAt &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['participantName', 'status', 'registered', 'leftAt'])
+          )
+        );
+      allow delete: if isValidId(sessionId) && isAdmin();
+    }
+
+    match /meeting_events/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(eventId) &&
+        isValidMeetingEvent(incoming()) &&
+        incoming().id == eventId &&
+        incoming().timestamp == request.time &&
+        exists(/databases/$(database)/documents/meetings/$(incoming().meetingId));
+      allow update: if isValidId(eventId) &&
+        isAdmin() &&
+        isValidMeetingEvent(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().meetingId == existing().meetingId &&
+        incoming().timestamp == existing().timestamp;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    match /notification_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) &&
+        isValidNotificationLog(incoming()) &&
+        incoming().id == logId &&
+        incoming().timestamp == request.time && (
+          isAdmin() ||
+          exists(/databases/$(database)/documents/meetings/$(incoming().meetingId))
+        );
+      allow update, delete: if isValidId(logId) && isAdmin();
+    }
+  }
+}

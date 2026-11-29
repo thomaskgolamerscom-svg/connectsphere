@@ -1,0 +1,11 @@
+{
+  "name": "ConnectSphere",
+  "description": "Enterprise business video conferencing platform with selectable conferencing templates, WebRTC rooms, participant registration, and dual-group Telegram notifications.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform branding, active conferencing template, typography, colors, and Telegram routing toggles.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "operatorDisclosure": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "selectedTemplate": { "type": "string", "enum": ["zoom", "teams", "meet", "voov"] },
+        "useCustomBranding": { "type": "boolean" },
+        "customLogoDataUrl": { "type": "string", "maxLength": 350000 },
+        "primaryColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "secondaryColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentColor": { "type": "string", "maxLength": 20, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "fontFamily": {
+          "type": "string",
+          "enum": ["Plus Jakarta Sans", "Manrope", "Outfit", "DM Sans", "Public Sans"]
+        },
+        "telegramPrimaryEnabled": { "type": "boolean" },
+        "telegramSecondaryEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "platformName",
+        "operatorDisclosure",
+        "selectedTemplate",
+        "useCustomBranding",
+        "customLogoDataUrl",
+        "primaryColor",
+        "secondaryColor",
+        "accentColor",
+        "fontFamily",
+        "telegramPrimaryEnabled",
+        "telegramSecondaryEnabled",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Scheduled business video conference with configuration, template selection, simulated participants, and access controls.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "organizerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "organizerEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "inviteeName": { "type": "string", "maxLength": 120 },
+        "inviteeCompany": { "type": "string", "maxLength": 160 },
+        "inviteeEmail": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "meetingDate": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "startTime": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "durationMinutes": { "type": "integer" },
+        "timezone": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hasPassword": { "type": "boolean" },
+        "passwordHash": { "type": "string", "maxLength": 128 },
+        "accessStatus": { "type": "string", "enum": ["open", "restricted", "locked"] },
+        "status": { "type": "string", "enum": ["active", "inactive", "expired"] },
+        "templateId": { "type": "string", "enum": ["zoom", "teams", "meet", "voov"] },
+        "useGlobalTemplate": { "type": "boolean" },
+        "maxParticipants": { "type": "integer" },
+        "cameraAvailable": { "type": "boolean" },
+        "micAvailable": { "type": "boolean" },
+        "chatAvailable": { "type": "boolean" },
+        "raiseHandAvailable": { "type": "boolean" },
+        "registrationRequired": { "type": "boolean" },
+        "displayParticipantNames": { "type": "boolean" },
+        "displayParticipantCount": { "type": "boolean" },
+        "displayJoinNotifications": { "type": "boolean" },
+        "displayLeaveNotifications": { "type": "boolean" },
+        "displayActivityFeed": { "type": "boolean" },
+        "simulatedParticipantCount": { "type": "integer" },
+        "simulatedParticipants": { "type": "array" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "organizerName",
+        "organizerEmail",
+        "inviteeEmail",
+        "meetingDate",
+        "startTime",
+        "durationMinutes",
+        "timezone",
+        "hasPassword",
+        "passwordHash",
+        "accessStatus",
+        "status",
+        "templateId",
+        "useGlobalTemplate",
+        "maxParticipants",
+        "cameraAvailable",
+        "micAvailable",
+        "chatAvailable",
+        "raiseHandAvailable",
+        "registrationRequired",
+        "displayParticipantNames",
+        "displayParticipantCount",
+        "displayJoinNotifications",
+        "displayLeaveNotifications",
+        "displayActivityFeed",
+        "expiresAt",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Participant registration submission associated with a meeting and session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "meetingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "meetingId", "sessionId", "email", "address", "submittedAt"]
+    },
+    "MeetingSession": {
+      "title": "MeetingSession",
+      "description": "Live or historical participant session tied to a WebRTC meeting connection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "meetingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["lobby", "connected", "left"] },
+        "registered": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "leftAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "meetingId", "sessionId", "participantName", "status", "registered", "joinedAt"]
+    },
+    "MeetingEvent": {
+      "title": "MeetingEvent",
+      "description": "Auditable meeting lifecycle and participant activity event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "meetingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "invitation_opened",
+            "join_clicked",
+            "registration_submitted",
+            "participant_joined",
+            "participant_left",
+            "hand_raised",
+            "hand_lowered",
+            "chat_sent"
+          ]
+        },
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "participantName": { "type": "string", "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 300 },
+        "notificationStatus": {
+          "type": "string",
+          "enum": ["pending", "sent", "partial", "failed", "skipped", "not_applicable"]
+        },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "meetingId",
+        "eventType",
+        "sessionId",
+        "participantName",
+        "detail",
+        "notificationStatus",
+        "timestamp"
+      ]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Delivery telemetry for server-side Telegram group notifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "meetingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventType": {
+          "type": "string",
+          "enum": ["invitation_opened", "join_clicked", "registration_submitted", "test_dispatch"]
+        },
+        "groupTarget": { "type": "string", "enum": ["primary", "secondary"] },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["sent", "failed", "skipped_unconfigured", "deduplicated"]
+        },
+        "attempts": { "type": "integer" },
+        "errorMessage": { "type": "string", "maxLength": 300 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "meetingId",
+        "eventId",
+        "eventType",
+        "groupTarget",
+        "deliveryStatus",
+        "attempts",
+        "errorMessage",
+        "timestamp"
+      ]
+    }
+  },
+  "firestore": {
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform configuration and visual template settings."
+    },
+    "/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/Meeting" },
+      "description": "Created video conferences keyed by unpredictable secure random ID."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Participant registrations with locked email and required address."
+    },
+    "/meeting_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/MeetingSession" },
+      "description": "Active and completed participant WebRTC sessions."
+    },
+    "/meeting_events/{eventId}": {
+      "schema": { "$ref": "#/entities/MeetingEvent" },
+      "description": "Auditable meeting invitation, join, registration, and room events."
+    },
+    "/notification_logs/{logId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Server-side Telegram delivery logs for primary and secondary groups."
+    }
+  }
+}
