@@ -20,7 +20,6 @@ export const TemplateBrandLogo: React.FC<TemplateBrandLogoProps> = ({
 }) => {
   const heightClass = size === 'sm' ? 'h-7' : size === 'lg' ? 'h-10' : 'h-8';
   const textColor = darkSurface ? 'text-white' : 'text-slate-900';
-  const mutedColor = darkSurface ? 'text-slate-400' : 'text-slate-500';
 
   if (customLogoDataUrl) {
     return (
@@ -51,10 +50,7 @@ export const TemplateBrandLogo: React.FC<TemplateBrandLogoProps> = ({
             fill="#FFFFFF"
           />
         </svg>
-        <div className="flex items-baseline gap-2">
-          <span className={`text-base font-bold tracking-tight ${textColor}`}>Zoom</span>
-          <span className={`text-xs font-medium ${mutedColor}`}>via {platformName}</span>
-        </div>
+        <span className={`text-base font-bold tracking-tight ${textColor}`}>Zoom</span>
       </div>
     );
   }
@@ -76,10 +72,7 @@ export const TemplateBrandLogo: React.FC<TemplateBrandLogoProps> = ({
           <rect x="8" y="10" width="13.5" height="16" rx="2.5" fill="#FFFFFF" />
           <path d="M11.75 14.5H17.75M14.75 14.5V22" stroke={fill} strokeWidth="2.2" strokeLinecap="round" />
         </svg>
-        <div className="flex items-baseline gap-2">
-          <span className={`text-base font-bold tracking-tight ${textColor}`}>Microsoft Teams</span>
-          <span className={`text-xs font-medium ${mutedColor}`}>via {platformName}</span>
-        </div>
+        <span className={`text-base font-bold tracking-tight ${textColor}`}>Microsoft Teams</span>
       </div>
     );
   }
@@ -95,10 +88,7 @@ export const TemplateBrandLogo: React.FC<TemplateBrandLogoProps> = ({
           <path d="M16 18H23V23C23 24.1 22.1 25 21 25H16V18Z" fill="#00AC47" />
           <path d="M23 15L28 11.5V24.5L23 21V15Z" fill="#EA4335" />
         </svg>
-        <div className="flex items-baseline gap-2">
-          <span className={`text-base font-bold tracking-tight ${textColor}`}>Google Meet</span>
-          <span className={`text-xs font-medium ${mutedColor}`}>via {platformName}</span>
-        </div>
+        <span className={`text-base font-bold tracking-tight ${textColor}`}>Google Meet</span>
       </div>
     );
   }
@@ -118,10 +108,7 @@ export const TemplateBrandLogo: React.FC<TemplateBrandLogoProps> = ({
           fill="#99D1FF"
         />
       </svg>
-      <div className="flex items-baseline gap-2">
-        <span className={`text-base font-bold tracking-tight ${textColor}`}>VooV Meeting</span>
-        <span className={`text-xs font-medium ${mutedColor}`}>via {platformName}</span>
-      </div>
+      <span className={`text-base font-bold tracking-tight ${textColor}`}>VooV Meeting</span>
     </div>
   );
 };

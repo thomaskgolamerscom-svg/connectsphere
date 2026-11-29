@@ -142,7 +142,7 @@ export const TelegramConfigTab: React.FC = () => {
               <span className="font-mono">{status?.maskedSecondaryId || 'Loading...'}</span>
             </div>
             <p className="text-xs text-slate-500">
-              Receives participant registration alerts (Host, Email, and Password) alongside the
+              Receives participant registration alerts (Host, Email, and Address) alongside the
               primary group.
             </p>
           </div>

@@ -1,6 +1,6 @@
-# Meetinginess Video Conferencing Platform
+# ConnectSphere — Business Video Conferencing Platform
 
-Meeting is a full-stack business video conferencing platform featuring three distinct layers:
+ConnectSphere is a full-stack business video conferencing platform featuring three distinct layers:
 
 1. **Layer 1 — Administrator Meeting Creator & Dashboard (`/`)**: Authenticated administration console with global conferencing templates (Zoom, Microsoft Teams, Google Meet, VooV Meeting), custom branding, meeting creation, secure URL generation, registrations, and activity logs.
 2. **Layer 2 — Meeting Invitation Page (`/meeting/:meetingId`)**: Branded invitation page displaying meeting schedule, organizer details, password check, and Join Meeting CTA with server-side Telegram event tracking.
@@ -90,7 +90,7 @@ npm run start
 2. Create two Telegram groups (Primary Operations Group and Secondary Audit Group).
 3. Add your bot as a member/administrator of both groups.
 4. Retrieve each group's numeric chat ID (typically starting with `-100...`) and set `TELEGRAM_PRIMARY_CHAT_ID` and `TELEGRAM_SECONDARY_CHAT_ID` in `.env` (or AI Studio Secrets).
-5. Use the **Telegram Config** tab in the Meeting Administrator Dashboard to verify configuration status and send a test notification.
+5. Use the **Telegram Config** tab in the ConnectSphere Administrator Dashboard to verify configuration status and send a test notification.
 
 ---
 

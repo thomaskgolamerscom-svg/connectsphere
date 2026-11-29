@@ -40,7 +40,7 @@ async function startServer(): Promise<void> {
 
   // Health Check
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'Meeting' });
+    res.json({ ok: true, service: 'ConnectSphere' });
   });
 
   // WebRTC STUN / Configurable TURN ICE servers
@@ -114,7 +114,7 @@ async function startServer(): Promise<void> {
     const rawIpCandidate =
       typeof rawForwarded === 'string' && rawForwarded.trim()
         ? rawForwarded.split(',')[0].trim()
-        : req.socket?.remotepassword || req.ip || '';
+        : req.socket?.remoteAddress || req.ip || '';
     const cleanedIp = rawIpCandidate.replace(/^::ffff:/i, '').trim();
     const clientIp = net.isIP(cleanedIp) ? cleanedIp : '';
     const geo = await resolveIpGeolocation(clientIp);
@@ -183,8 +183,8 @@ async function startServer(): Promise<void> {
       eventId: `test_${Date.now()}`,
       eventType: 'test_dispatch',
       meetingId: 'system_test',
-      meetingTitle: `${typeof body.platformName === 'string' ? body.platformName.slice(0, 80) : 'Meeting'} Verification`,
-      inviteeEmail: 'admin-verification@Meeting.local',
+      meetingTitle: `${typeof body.platformName === 'string' ? body.platformName.slice(0, 80) : 'ConnectSphere'} Verification`,
+      inviteeEmail: 'admin-verification@connectsphere.local',
       primaryEnabled: true,
       secondaryEnabled: true,
     });
@@ -220,7 +220,7 @@ async function startServer(): Promise<void> {
 
   const port = Number(process.env.PORT) || 3000;
   httpServer.listen(port, '0.0.0.0', () => {
-    console.log(`Meeting server listening on http://localhost:${port}`);
+    console.log(`ConnectSphere server listening on http://localhost:${port}`);
   });
 }
 

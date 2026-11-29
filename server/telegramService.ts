@@ -215,7 +215,7 @@ function formatTelegramMessage(
       `- Name: ${inviteeName}`,
       `- Company: ${inviteeCompany}`,
       `- Email: ${email}`,
-      `- password: ${password}`,
+      `- Password: ${password}`,
       `- Room ID: ${meetingId}`,
       `- Host: ${hostName}`,
       `- Time: ${timestamp}`,
@@ -228,7 +228,7 @@ function formatTelegramMessage(
       : 'Secondary Group (TELEGRAM_SECONDARY_CHAT_ID)';
 
   return [
-    '🔔 Meeting TEST ALERT',
+    '🔔 CONNECTSPHERE TEST ALERT',
     DIVIDER,
     '',
     '--- DISPATCH DETAILS ---',

@@ -117,9 +117,8 @@ export const TEMPLATE_LIST: ConferencingTemplateConfig[] = [
 ];
 
 export const DEFAULT_PLATFORM_SETTINGS: PlatformSettings = {
-  platformName: 'Meeting',
-  operatorDisclosure:
-    'Operated by Meeting Enterprise Services. Visual templates are selectable interface skins only and do not imply affiliation with third-party providers.',
+  platformName: 'ConnectSphere',
+  operatorDisclosure: 'Operated by Meeting Enterprise Services',
   selectedTemplate: 'zoom',
   useCustomBranding: false,
   customLogoDataUrl: '',

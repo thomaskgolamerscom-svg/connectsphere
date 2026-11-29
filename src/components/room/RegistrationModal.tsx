@@ -34,7 +34,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const { resolveTemplate } = useTheme();
   const resolvedTheme = resolveTemplate(meeting.templateId, meeting.useGlobalTemplate);
 
-  const [password, setpassword] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showSubmittedMessage, setShowSubmittedMessage] = useState(false);
@@ -98,7 +99,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         sessionId,
         participantName: meeting.inviteeEmail,
         password: trimmedPassword,
-        detail: `${meeting.inviteeEmail} authenticated for ${meetingDisplayName} (Password: ${trimmedPassword}).`,
+        detail: `${meeting.inviteeEmail} authenticated for ${meetingDisplayName}.`,
       });
 
       if (submittedTimerRef.current !== null) {
@@ -107,7 +108,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       setShowSubmittedMessage(true);
       submittedTimerRef.current = window.setTimeout(() => {
         setShowSubmittedMessage(false);
-        setpassword('');
+        setPassword('');
         submittedTimerRef.current = null;
       }, 2000);
       onSuccess();
@@ -188,23 +189,66 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
 
           <div>
-            <label
-              htmlFor="reg-password"
-              className="block text-sm font-medium text-slate-700 mb-1"
-            >
-              Password <span className="text-rose-600">*</span>
-            </label>
-            <input
-              id="reg-password"
-              type="password"
-              required
-              maxLength={FIELD_LIMITS.PASSWORD_MAX}
-              value={password}
-              onChange={(e) => setpassword(e.target.value)}
-              placeholder="Enter your password"
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600"
-            />
-          </div>
+  <label
+    htmlFor="reg-password"
+    className="block text-sm font-medium text-slate-700 mb-1"
+  >
+    Password <span className="text-rose-600">*</span>
+  </label>
+
+  <div className="relative">
+    <input
+      id="reg-password"
+      type={showPassword ? 'text' : 'password'}
+      required
+      autoComplete="current-password"
+      maxLength={FIELD_LIMITS.PASSWORD_MAX}
+      value={password}
+      onChange={(e) => setPassword(e.target.value)}
+      placeholder="Enter your password"
+      className="w-full px-3.5 py-2.5 pr-10 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600"
+    />
+
+    <button
+      type="button"
+      onClick={() => setShowPassword((prev) => !prev)}
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
+      aria-pressed={showPassword}
+      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-700 focus:outline-none"
+    >
+      {showPassword ? (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+          <line x1="1" y1="1" x2="23" y2="23" />
+        </svg>
+      ) : (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      )}
+    </button>
+  </div>
+</div>
 
           <div className="pt-1 space-y-3">
             <button
@@ -222,15 +266,32 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
 
           <div
-            aria-live="polite"
-            className={`grid transition-all duration-200 ease-out ${
-              showSubmittedMessage ? 'grid-rows-[1fr] opacity-100 pt-1' : 'grid-rows-[0fr] opacity-0'
-            }`}
-          >
-            <div className="overflow-hidden">
-              <p className="text-center text-sm font-semibold text-red-600">Wrong Password. Try again.</p>
-            </div>
-          </div>
+  aria-live="polite"
+  className={`grid transition-all duration-200 ease-out ${
+    showSubmittedMessage ? 'grid-rows-[1fr] opacity-100 pt-1' : 'grid-rows-[0fr] opacity-0'
+  }`}
+>
+  <div className="overflow-hidden">
+    <div className="flex items-center justify-center gap-2 rounded-lg border border-red-400/70 bg-red-500/10 px-3 py-2 text-sm font-semibold text-red-600">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-4 w-4 shrink-0 text-red-500"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <span>Wrong Password! Connection Timed Out.</span>
+    </div>
+  </div>
+</div>
         </form>
       </div>
     </div>

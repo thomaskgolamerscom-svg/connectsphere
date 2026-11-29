@@ -56,12 +56,22 @@ export async function hashMeetingPassword(meetingId: string, rawPassword: string
     .join('');
 }
 
+const LEGACY_DISCLOSURE_PREFIX = 'Operated by ConnectSphere Enterprise Services';
+
+function normalizePlatformSettings(raw: Partial<PlatformSettings>): PlatformSettings {
+  const merged = { ...DEFAULT_PLATFORM_SETTINGS, ...raw };
+  if (merged.operatorDisclosure?.startsWith(LEGACY_DISCLOSURE_PREFIX)) {
+    merged.operatorDisclosure = DEFAULT_PLATFORM_SETTINGS.operatorDisclosure;
+  }
+  return merged;
+}
+
 export async function getPlatformSettings(): Promise<PlatformSettings> {
   const path = 'platform_settings/global';
   try {
     const snap = await getDoc(doc(db, 'platform_settings', 'global'));
     if (snap.exists()) {
-      return { ...DEFAULT_PLATFORM_SETTINGS, ...(snap.data() as PlatformSettings) };
+      return normalizePlatformSettings(snap.data() as PlatformSettings);
     }
     return DEFAULT_PLATFORM_SETTINGS;
   } catch (error) {
@@ -77,7 +87,7 @@ export function subscribePlatformSettings(
     doc(db, 'platform_settings', 'global'),
     (snap) => {
       if (snap.exists()) {
-        onData({ ...DEFAULT_PLATFORM_SETTINGS, ...(snap.data() as PlatformSettings) });
+        onData(normalizePlatformSettings(snap.data() as PlatformSettings));
       } else {
         onData(DEFAULT_PLATFORM_SETTINGS);
       }
@@ -93,7 +103,7 @@ export async function savePlatformSettings(
   const path = 'platform_settings/global';
   try {
     const payload = {
-      platformName: (settings.platformName.trim() || 'Meeting').slice(
+      platformName: (settings.platformName.trim() || 'ConnectSphere').slice(
         0,
         FIELD_LIMITS.PLATFORM_NAME_MAX
       ),
