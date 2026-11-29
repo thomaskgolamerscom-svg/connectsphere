@@ -1,4 +1,4 @@
-# ConnectSphere Security Specification (Phase 0 TDD)
+# Meeting Security Specification (Phase 0 TDD)
 
 ## 1. Data Invariants
 

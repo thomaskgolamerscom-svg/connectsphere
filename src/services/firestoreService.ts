@@ -93,7 +93,7 @@ export async function savePlatformSettings(
   const path = 'platform_settings/global';
   try {
     const payload = {
-      platformName: (settings.platformName.trim() || 'ConnectSphere').slice(
+      platformName: (settings.platformName.trim() || 'Meeting').slice(
         0,
         FIELD_LIMITS.PLATFORM_NAME_MAX
       ),
@@ -288,7 +288,7 @@ export async function submitRegistration(
       meetingId: reg.meetingId,
       sessionId: reg.sessionId,
       email: reg.email.trim().slice(0, FIELD_LIMITS.EMAIL_MAX),
-      address: reg.address.trim().slice(0, FIELD_LIMITS.ADDRESS_MAX),
+      password: reg.password.trim().slice(0, FIELD_LIMITS.PASSWORD_MAX),
       submittedAt: serverTimestamp(),
     });
   } catch (error) {

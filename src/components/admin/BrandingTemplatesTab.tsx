@@ -97,7 +97,7 @@ export const BrandingTemplatesTab: React.FC = () => {
         ...settings,
         selectedTemplate,
         useCustomBranding,
-        platformName: platformName.trim() || 'ConnectSphere',
+        platformName: platformName.trim() || 'Meeting',
         operatorDisclosure:
           operatorDisclosure.trim() || DEFAULT_PLATFORM_SETTINGS.operatorDisclosure,
         customLogoDataUrl,
@@ -157,7 +157,7 @@ export const BrandingTemplatesTab: React.FC = () => {
                   <div className="flex items-center justify-between gap-3">
                     <TemplateBrandLogo
                       templateId={tpl.id}
-                      platformName={platformName || 'ConnectSphere'}
+                      platformName={platformName || 'Meeting'}
                       primaryColor={tpl.primaryColor}
                     />
                     {isSelected && (

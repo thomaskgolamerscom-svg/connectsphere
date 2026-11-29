@@ -1,5 +1,5 @@
 /**
- * Phase 0 Security Test Specification for ConnectSphere Firestore Rules.
+ * Phase 0 Security Test Specification for Meeting Firestore Rules.
  * Verifies the "Dirty Dozen" adversarial payloads against rule invariants.
  */
 

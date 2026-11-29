@@ -105,7 +105,7 @@ export interface RegistrationRecord {
   meetingId: string;
   sessionId: string;
   email: string;
-  address: string;
+  password: string;
   submittedAt?: unknown;
 }
 
@@ -193,7 +193,7 @@ export interface TelegramDispatchPayload {
   sessionId?: string;
   participantName?: string;
   participantEmail?: string;
-  address?: string;
+  password?: string;
   visitorMetadata?: VisitorMetadata;
   primaryEnabled: boolean;
   secondaryEnabled: boolean;
@@ -222,7 +222,7 @@ export const FIELD_LIMITS = {
   NAME_MAX: 120,
   COMPANY_MAX: 160,
   EMAIL_MAX: 254,
-  ADDRESS_MAX: 300,
+  PASSWORD_MAX: 128,
   PLATFORM_NAME_MAX: 80,
   DISCLOSURE_MAX: 320,
   LOGO_DATA_URL_MAX: 350000,

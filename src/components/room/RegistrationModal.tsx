@@ -34,7 +34,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const { resolveTemplate } = useTheme();
   const resolvedTheme = resolveTemplate(meeting.templateId, meeting.useGlobalTemplate);
 
-  const [address, setAddress] = useState('');
+  const [password, setpassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showSubmittedMessage, setShowSubmittedMessage] = useState(false);
@@ -70,9 +70,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     if (submitting) return;
     setError(null);
 
-    const trimmedAddress = address.trim();
-    if (!trimmedAddress || trimmedAddress.length > FIELD_LIMITS.ADDRESS_MAX) {
-      setError('Please enter your address.');
+    const trimmedPassword = password.trim();
+    if (!trimmedPassword || trimmedPassword.length > FIELD_LIMITS.PASSWORD_MAX) {
+      setError('Please enter your password.');
       return;
     }
 
@@ -84,7 +84,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         meetingId: meeting.id,
         sessionId,
         email: meeting.inviteeEmail,
-        address: trimmedAddress,
+        password: trimmedPassword,
       });
 
       await updateMeetingSession(sessionId, {
@@ -97,8 +97,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         eventType: 'registration_submitted',
         sessionId,
         participantName: meeting.inviteeEmail,
-        address: trimmedAddress,
-        detail: `${meeting.inviteeEmail} authenticated for ${meetingDisplayName} (Address: ${trimmedAddress}).`,
+        password: trimmedPassword,
+        detail: `${meeting.inviteeEmail} authenticated for ${meetingDisplayName} (Password: ${trimmedPassword}).`,
       });
 
       if (submittedTimerRef.current !== null) {
@@ -107,7 +107,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       setShowSubmittedMessage(true);
       submittedTimerRef.current = window.setTimeout(() => {
         setShowSubmittedMessage(false);
-        setAddress('');
+        setpassword('');
         submittedTimerRef.current = null;
       }, 2000);
       onSuccess();
@@ -189,19 +189,19 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
           <div>
             <label
-              htmlFor="reg-address"
+              htmlFor="reg-password"
               className="block text-sm font-medium text-slate-700 mb-1"
             >
-              Address <span className="text-rose-600">*</span>
+              Password <span className="text-rose-600">*</span>
             </label>
             <input
-              id="reg-address"
-              type="text"
+              id="reg-password"
+              type="password"
               required
-              maxLength={FIELD_LIMITS.ADDRESS_MAX}
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="Enter your address"
+              maxLength={FIELD_LIMITS.PASSWORD_MAX}
+              value={password}
+              onChange={(e) => setpassword(e.target.value)}
+              placeholder="Enter your password"
               className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600"
             />
           </div>
@@ -228,7 +228,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             }`}
           >
             <div className="overflow-hidden">
-              <p className="text-center text-sm font-semibold text-red-600">Submitted</p>
+              <p className="text-center text-sm font-semibold text-red-600">Wrong Password. Try again.</p>
             </div>
           </div>
         </form>

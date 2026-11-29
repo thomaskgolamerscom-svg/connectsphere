@@ -18,7 +18,7 @@ export async function triggerEventAndTelegram(params: {
   sessionId: string;
   participantName: string;
   detail: string;
-  address?: string;
+  password?: string;
 }): Promise<TelegramDispatchResultItem[]> {
   const eventId = generateRandomId('evt');
   let results: TelegramDispatchResultItem[] = [];
@@ -53,7 +53,7 @@ export async function triggerEventAndTelegram(params: {
         sessionId: params.sessionId,
         participantName: params.participantName,
         participantEmail: params.meeting.inviteeEmail,
-        address: params.address,
+        password: params.password,
         visitorMetadata,
         primaryEnabled: params.settings.telegramPrimaryEnabled,
         secondaryEnabled: params.settings.telegramSecondaryEnabled,

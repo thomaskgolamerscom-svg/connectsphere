@@ -122,10 +122,10 @@
         "meetingId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "email": { "type": "string", "minLength": 3, "maxLength": 254 },
-        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "password": { "type": "string", "minLength": 1, "maxLength": 300 },
         "submittedAt": { "type": "string", "format": "date-time" }
       },
-      "required": ["id", "meetingId", "sessionId", "email", "address", "submittedAt"]
+      "required": ["id", "meetingId", "sessionId", "email", "password", "submittedAt"]
     },
     "MeetingSession": {
       "title": "MeetingSession",
@@ -228,7 +228,7 @@
     },
     "/registrations/{registrationId}": {
       "schema": { "$ref": "#/entities/Registration" },
-      "description": "Participant registrations with locked email and required address."
+      "description": "Participant registrations with locked email and required password."
     },
     "/meeting_sessions/{sessionId}": {
       "schema": { "$ref": "#/entities/MeetingSession" },

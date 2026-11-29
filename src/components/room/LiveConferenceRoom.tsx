@@ -1269,7 +1269,7 @@ export const LiveConferenceRoom: React.FC = () => {
         </div>
       </footer>
 
-      {/* 8-Second Unclosable Registration Modal (Email + Address) */}
+      {/* 8-Second Unclosable Registration Modal (Email + Password) */}
       {showRegistrationModal && (
         <RegistrationModal
           meeting={meeting}

@@ -76,7 +76,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         secondaryColor,
         accentColor,
         fontFamily,
-        platformName: settings.platformName || 'ConnectSphere',
+        platformName: settings.platformName || 'Meeting',
         operatorDisclosure:
           settings.operatorDisclosure || DEFAULT_PLATFORM_SETTINGS.operatorDisclosure,
         customLogoDataUrl: settings.useCustomBranding ? settings.customLogoDataUrl : '',

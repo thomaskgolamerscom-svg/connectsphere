@@ -190,7 +190,7 @@ export const CreateMeetingTab: React.FC<CreateMeetingTabProps> = ({
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(organizerEmail.trim()) || !emailRegex.test(inviteeEmail.trim())) {
-      setError('Please enter valid organizer and invitee email addresses.');
+      setError('Please enter valid organizer and invitee email passwordes.');
       return;
     }
 

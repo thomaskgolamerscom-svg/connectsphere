@@ -1,5 +1,5 @@
 {
-  "name": "ConnectSphere",
+  "name": "Meeting",
   "description": "Enterprise business video conferencing platform with selectable conferencing templates, WebRTC rooms, participant registration, and dual-group Telegram notifications.",
   "requestFramePermissions": [
     "camera",

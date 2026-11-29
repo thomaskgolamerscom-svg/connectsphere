@@ -121,16 +121,16 @@ service cloud.firestore {
 
     function isValidRegistration(data) {
       return data.keys().hasAll([
-          'id', 'meetingId', 'sessionId', 'email', 'address', 'submittedAt'
+          'id', 'meetingId', 'sessionId', 'email', 'password', 'submittedAt'
         ]) &&
         data.keys().hasOnly([
-          'id', 'meetingId', 'sessionId', 'email', 'address', 'submittedAt'
+          'id', 'meetingId', 'sessionId', 'email', 'password', 'submittedAt'
         ]) &&
         isValidId(data.id) &&
         isValidId(data.meetingId) && data.meetingId.size() <= 64 &&
         isValidId(data.sessionId) &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
-        data.address is string && data.address.size() >= 1 && data.address.size() <= 300 &&
+        data.password is string && data.password.size() >= 1 && data.password.size() <= 300 &&
         data.submittedAt is timestamp;
     }
 
